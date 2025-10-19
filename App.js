@@ -1,12 +1,27 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import MapScreen from './MapScreen';
+import SearchScreen from './SearchScreen';
+import { PaperProvider, Appbar } from 'react-native-paper';
+
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <PaperProvider>
+      <Appbar.Header elevated>
+      <Appbar.Content title="Osoitekortti"/>
+      </Appbar.Header>
+      <NavigationContainer>
+       <Stack.Navigator>
+        <Stack.Screen name='Search' component={SearchScreen} />
+        <Stack.Screen name='Map' component={MapScreen} />
+       </Stack.Navigator>
+      </NavigationContainer>
+      </PaperProvider>
   );
 }
 
