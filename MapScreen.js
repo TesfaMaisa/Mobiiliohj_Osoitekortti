@@ -4,7 +4,6 @@ import MapView, { Marker } from 'react-native-maps';
 
 export default function MapScreen({ navigation, route }) {
     const { lat, lon, name } = route.params;
-    const [address, setAddress] = useState(name)
     return (
         <View style={styles.container}>
             <MapView style={{ width: 500, height: 500 }}><Marker
@@ -16,7 +15,7 @@ export default function MapScreen({ navigation, route }) {
             /></MapView>
             <Button
                 title="Tallenna"
-                onPress={() => navigation.navigate('Search', { address })}
+                onPress={() => navigation.popTo('Search', { address: name })}
             />
         </View>
     );

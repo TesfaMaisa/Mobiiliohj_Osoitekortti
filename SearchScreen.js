@@ -1,20 +1,20 @@
 import { StyleSheet, View, FlatList } from 'react-native';
 import { Button, TextInput, Text, Card, IconButton } from 'react-native-paper';
 import { useState, useEffect } from 'react';
+import * as SQLite from 'expo-sqlite';
 
 export default function SearchScreen({ navigation, route }) {
-    const [savedAddress, setSavedAddress] = useState("")
-    console.log(savedAddress)
+    const address = route?.params?.address
+    const [list, setList] = useState([])
     const [location, setLocation] = useState(null)
-    const [lat, setLat] = useState(0)
-    const [lon, setLon] = useState(0)
-    const [name, setName] = useState("")
-    const [repo, setRepo] = useState([]);
+
     useEffect(() => {
-        if (route.params?.address) {
-            setSavedAddress(route.params.address); // Set the address into the input field
+        if (address !== undefined) {
+            setList(prevList => [...prevList, address]);
         }
-    }, [route.params?.address]);
+    }, [address]);
+
+
 
     function searchAddress() {
         fetch(`https://geocode.maps.co/search?q=${location}&api_key=68cef4b8448c8051789049buib1c5f0`)
@@ -46,19 +46,16 @@ export default function SearchScreen({ navigation, route }) {
                     title="Etsi"
                     onPress={() => searchAddress()}
                 >Etsi</Button>
-                {savedAddress !== "" && (
-                    <FlatList
-                        data={[savedAddress]}
-                        renderItem={({ item }) => (
-                            <Card mode='outlined' style={{ width: '100%', marginTop: 10, marginBottom: 10 }}>
-                                <Card.Content>
-                                    <Text variant='bodyMedium'>{item}</Text>
-                                </Card.Content>
-                            </Card>
-                        )}
-                    />
-                )}
-
+                <FlatList
+                    data={list}
+                    renderItem={({ item }) => (
+                        <Card mode='outlined' style={{ width: '100%', marginTop: 10, marginBottom: 10 }}>
+                            <Card.Content>
+                                <Text variant='bodyMedium'>{item}</Text>
+                            </Card.Content>
+                        </Card>
+                    )}
+                />
             </View>
         </View>
     );
