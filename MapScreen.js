@@ -3,7 +3,16 @@ import { StyleSheet, Text, View, Button } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 
 export default function MapScreen({ navigation, route }) {
-    const { lat, lon, name } = route.params;
+    const { lat, lon, name,onSave } = route.params;
+
+    function addToList() {
+        if (onSave) {
+            onSave(name); // Send the name back
+        }
+        navigation.goBack(); // Go back without creating a new instance
+    }
+
+
     return (
         <View style={styles.container}>
             <MapView style={{ width: 500, height: 500 }}><Marker
@@ -15,7 +24,7 @@ export default function MapScreen({ navigation, route }) {
             /></MapView>
             <Button
                 title="Tallenna"
-                onPress={() => navigation.popTo('Search', { address: name })}
+                onPress={() => addToList()}
             />
         </View>
     );

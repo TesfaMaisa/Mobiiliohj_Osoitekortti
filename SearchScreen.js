@@ -4,15 +4,8 @@ import { useState, useEffect } from 'react';
 import * as SQLite from 'expo-sqlite';
 
 export default function SearchScreen({ navigation, route }) {
-    const address = route?.params?.address
-    const [list, setList] = useState([])
+    const [list, addList] = useState([])
     const [location, setLocation] = useState(null)
-
-    useEffect(() => {
-        if (address !== undefined) {
-            setList(prevList => [...prevList, address]);
-        }
-    }, [address]);
 
 
 
@@ -31,7 +24,10 @@ export default function SearchScreen({ navigation, route }) {
                     lat: fetchedLat,
                     lon: fetchedLon,
                     name: fetchedName,
-                })
+                    onSave: (item) => {
+                        addList(prev => [...prev, item]);
+                    },
+                });
             })
             .catch(err => console.error(err))
     }
@@ -48,6 +44,7 @@ export default function SearchScreen({ navigation, route }) {
                 >Etsi</Button>
                 <FlatList
                     data={list}
+                    keyExtractor={(item, index) => index.toString()}
                     renderItem={({ item }) => (
                         <Card mode='outlined' style={{ width: '100%', marginTop: 10, marginBottom: 10 }}>
                             <Card.Content>
